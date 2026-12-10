@@ -18,6 +18,7 @@ Repositori ini berisi Project Report hasil belajar saya di mata kuliah Robotika.
 | UAS — PID dituning Deep Learning | IAE 620 (terbaik), settling 68 s, overshoot 1,1 % |
 | UAS — Deteksi anomali AI–IoT | sensor glitch 4 s, heater melemah 8 s, 0 alarm palsu |
 | UAS — YOLOv8 + DeepSORT | ID objek stabil 119/120 frame, perintah robot otomatis via MQTT |
+| UAS — RL + kendali gestur | Q-learning 91 % sukses tanpa tabrakan di 300 arena acak (acak: 0 %); gestur 1–5 jari → serial ESP32 |
 
 ## Struktur & Status
 | Bagian | Folder | Isi | Status |
@@ -34,6 +35,7 @@ Repositori ini berisi Project Report hasil belajar saya di mata kuliah Robotika.
 | UAS | [04 Robot BNU Gen I](UAS/04-Robot-BNU-Generasi-1/) | firmware NodeMCU, web control, simulasi | ✅ sim · ⬜ robot |
 | UAS | [05 Robot BNU Gen II](UAS/05-Robot-BNU-Gen2-YOLOv8-DeepSORT/) | YOLOv8, DeepSORT, firmware ESP32 | ✅ · ⬜ robot |
 | UAS | [06 Mobile Robot & ROS](UAS/06-Mobile-Robot-ROS/) | kinematika diff vs omni, node ROS 2 | ✅ · ⬜ ROS |
+| UAS | [07 RL Robot + Gestur](UAS/07-Reinforcement-Learning-Robot-Gestur/) | Q-learning penghindar rintangan, kendali gestur MediaPipe, firmware robot lab | ✅ sim + uji laptop · ⬜ video robot |
 
 ✅ selesai · ⬜ menunggu uji hardware/akun saat praktikum
 
@@ -47,6 +49,7 @@ python UTS/02-iMCLab-Python/pid_python_imclab.py --sim
 python UTS/03-iMCLab-Blynk/analisis_blynk.py
 python UAS/02-Tuning-PID-Deep-Learning/dl_pid_autotune.py
 python UAS/03-Integrasi-AI-IoT/experiment_anomaly.py
+cd UAS/07-Reinforcement-Learning-Robot-Gestur/simulasi && python train.py
 ```
 Kit asli: ganti `--sim` dengan `--port COM5` (sesuaikan port). Firmware `.ino` dibuka di Arduino IDE dengan board *DOIT ESP32 DEVKIT V1* (atau *NodeMCU 1.0* untuk Robot BNU Gen I) dan library **PubSubClient** (MQTT) atau **Blynk** (modul UTS 03–04).
 

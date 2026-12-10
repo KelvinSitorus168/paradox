@@ -32,6 +32,7 @@ Sistem kendali klasik (PID) bekerja baik jika parameternya tepat dan plant-nya s
 | 4 | Robot BNU Generasi I | [`04-Robot-BNU-Generasi-1`](04-Robot-BNU-Generasi-1/) | ✅ kode + simulasi · ⬜ robot |
 | 5 | Robot BNU Gen II — YOLOv8-DeepSORT | [`05-Robot-BNU-Gen2-YOLOv8-DeepSORT`](05-Robot-BNU-Gen2-YOLOv8-DeepSORT/) | ✅ deteksi + tracking · ⬜ robot |
 | 6 | Mobile Robot & ROS | [`06-Mobile-Robot-ROS`](06-Mobile-Robot-ROS/) | ✅ kinematika · ⬜ ROS |
+| 7 | Reinforcement Learning + Kendali Gestur | [`07-Reinforcement-Learning-Robot-Gestur`](07-Reinforcement-Learning-Robot-Gestur/) | ✅ simulasi + uji laptop · ⬜ video robot |
 
 ## 4. Landasan Teori
 
@@ -111,6 +112,11 @@ Deteksi: bus 0,87, person 0,83–0,87 (±150 ms/gambar di CPU). Alur fine-tuning
 | Differential drive | 28,0 s | 360° |
 
 ![](06-Mobile-Robot-ROS/img/kinematika_lintasan.png)
+
+### 6.7 Reinforcement Learning + Kendali Gestur
+Agen Q-learning tabular (27 state dari 3 sensor jarak, 4 aksi) dilatih 5.000 episode di simulasi arena 3 × 3 m dengan rintangan acak. Kebijakan terbaik sukses tanpa tabrakan di **91,0 %** dari 300 arena uji (gerak acak: 0 %). Reward awal membuat robot hanya berputar di tempat; menaikkan reward maju dan hukuman belok memperbaikinya. Q-table diekspor ke `qtable.h` untuk ESP32. Kendali gestur MediaPipe (1 jari maju, 2 stop, 3 mundur, 4 kiri, 5 kanan) mengirim karakter serial yang sama dengan program dosen dan sudah teruji di laptop ke ESP32 robot lab. Detail: [`07-Reinforcement-Learning-Robot-Gestur`](07-Reinforcement-Learning-Robot-Gestur/).
+
+![](07-Reinforcement-Learning-Robot-Gestur/img/lintasan.png)
 
 ## 7. Pembahasan
 1. **AI paling berguna saat dipadukan dengan model fisik.** Auto-tuner bekerja karena datanya berasal dari simulasi FOPDT yang sudah divalidasi di UTS. Detektor anomali bekerja karena memprediksi *dinamika* plant, bukan sekadar membatasi nilai suhu.
